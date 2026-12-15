@@ -43,14 +43,11 @@ const handleStarOnGitHub = () => {
 }
 
 export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
-  const [mounted, setMounted] = useState(false)
   const [currentVibeIndex, setCurrentVibeIndex] = useState(0)
   const { theme } = useTheme()
   const { t } = useLanguage()
 
   useEffect(() => {
-    setMounted(true)
-
     // Cycle through vibe examples
     const interval = setInterval(() => {
       setCurrentVibeIndex((prev) => (prev + 1) % vibeExamples.length)
@@ -58,8 +55,6 @@ export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
 
     return () => clearInterval(interval)
   }, [])
-
-  if (!mounted) return null
 
   const isDark = theme === "dark"
 

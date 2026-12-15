@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Usage & Quotas" }
+export const metadata: Metadata = pageMetadata("Usage & Quotas", "Understand README Garden generation limits for anonymous, free, and Pro users, including how daily quotas reset.", "/docs/usage-and-quotas")
 
 export default function UsageAndQuotasPage() {
   return (

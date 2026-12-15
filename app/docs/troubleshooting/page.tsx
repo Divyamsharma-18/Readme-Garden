@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Troubleshooting" }
+export const metadata: Metadata = pageMetadata("Troubleshooting", "Troubleshoot common README Garden issues with generation, authentication, quotas, Supabase setup, and payments.", "/docs/troubleshooting")
 
 function Issue({ title, cause, fix }: { title: string; cause: string; fix: string }) {
   return (
