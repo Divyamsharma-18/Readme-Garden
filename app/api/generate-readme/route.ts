@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { generateWithOpenAI } from "@/lib/llm"
+import { trackReadmeGeneration } from "@/lib/track-readme-generation"
 
 export async function POST(request: NextRequest) {
   try {
@@ -257,6 +258,7 @@ IMPORTANT: Return ONLY the markdown content without code block formatting or any
       )
     }
 
+    await trackReadmeGeneration()
     return NextResponse.json({ readme: text })
   } catch (error) {
     console.error("Error generating README:", error)

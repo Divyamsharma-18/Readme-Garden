@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Github, Sparkles, ArrowRight, Star, Users, Zap, Palette, Code, Copy, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -44,10 +44,29 @@ const handleStarOnGitHub = () => {
 
 export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
   const [currentVibeIndex, setCurrentVibeIndex] = useState(0)
+  const [communityCount, setCommunityCount] = useState(1000)
+  const visitCounted = useRef(false)
   const { theme } = useTheme()
   const { t } = useLanguage()
 
   useEffect(() => {
+    fetch("/api/stats/readmes", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((stats) => {
+        if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
+      })
+      .catch(() => {})
+
+    if (!visitCounted.current) {
+      visitCounted.current = true
+      fetch("/api/stats/readmes", { method: "POST", cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((stats) => {
+          if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
+        })
+        .catch(() => {})
+    }
+
     // Cycle through vibe examples
     const interval = setInterval(() => {
       setCurrentVibeIndex((prev) => (prev + 1) % vibeExamples.length)
@@ -147,7 +166,7 @@ export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
                   className="px-4 py-2 text-sm bg-purple-900/50 text-purple-200 border-purple-700"
                 >
                   <Users className="w-4 h-4 mr-2" />
-                  {t("hero.badge3")}
+                  {communityCount.toLocaleString()}+ developers
                 </Badge>
               </div>
 

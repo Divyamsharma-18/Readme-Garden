@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { generateWithOpenAI } from "@/lib/llm"
+import { trackReadmeGeneration } from "@/lib/track-readme-generation"
 
 export async function POST(request: NextRequest) {
   try {
@@ -99,6 +100,7 @@ Return ONLY the completely rewritten README content in markdown format, without 
       rewrittenReadme = enhancedFallbackRewrite(contentWithoutTitle, vibe, repoUrl, projectPurpose, rewriteCount || 1)
     }
 
+    await trackReadmeGeneration()
     return NextResponse.json({ rewrittenReadme })
   } catch (error) {
     console.error("Error rewriting README:", error)
