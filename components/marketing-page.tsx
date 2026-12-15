@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Github, Sparkles, ArrowRight, Star, Users, Zap, Palette, Code, Copy, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,7 @@ import { useLanguage } from "@/lib/language-context"
 
 interface MarketingPageProps {
   onGetStarted: () => void
+  communityCount: number
 }
 
 const vibeExamples = [
@@ -42,27 +43,12 @@ const handleStarOnGitHub = () => {
   window.open("https://github.com/Divyamsharma-18/Readme-Garden", "_blank")
 }
 
-export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
+export default function MarketingPage({ onGetStarted, communityCount }: MarketingPageProps) {
   const [currentVibeIndex, setCurrentVibeIndex] = useState(0)
-  const [communityCount, setCommunityCount] = useState(1000)
-  const visitCounted = useRef(false)
   const { theme } = useTheme()
   const { t } = useLanguage()
 
   useEffect(() => {
-    if (!visitCounted.current) {
-      visitCounted.current = true
-      fetch("/api/stats/readmes", { method: "POST", cache: "no-store" })
-        .then(async (response) => {
-          if (!response.ok) throw new Error(`Counter request failed (${response.status})`)
-          return response.json()
-        })
-        .then((stats) => {
-          if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
-        })
-        .catch((error) => console.error("Could not update the community counter:", error))
-    }
-
     // Cycle through vibe examples
     const interval = setInterval(() => {
       setCurrentVibeIndex((prev) => (prev + 1) % vibeExamples.length)

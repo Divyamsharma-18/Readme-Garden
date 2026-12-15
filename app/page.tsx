@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Github, Star, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -23,12 +23,27 @@ export default function HomePage() {
   const [showMarketing, setShowMarketing] = useState(true)
   const [unauthDailyUsageCount, setUnauthDailyUsageCount] = useState(0)
   const [dailyUsageCount, setDailyUsageCount] = useState(0)
+  const [communityCount, setCommunityCount] = useState(1000)
+  const visitCounted = useRef(false)
   const router = useRouter()
   const { theme, setTheme } = useTheme()
   const { toast } = useToast()
   const { t } = useLanguage()
 
   useEffect(() => {
+    if (!visitCounted.current) {
+      visitCounted.current = true
+      fetch("/api/stats/readmes", { method: "POST", cache: "no-store" })
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`Counter request failed (${response.status})`)
+          return response.json()
+        })
+        .then((stats) => {
+          if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
+        })
+        .catch((error) => console.error("Could not update the community counter:", error))
+    }
+
     const today = new Date().toDateString()
 
     // Check Supabase session
@@ -232,7 +247,7 @@ export default function HomePage() {
 
             {/* Marketing Page Content - Responsive padding-top */}
             <div className="pt-16 sm:pt-14 md:pt-12">
-              <MarketingPage onGetStarted={handleGetStarted} />
+              <MarketingPage onGetStarted={handleGetStarted} communityCount={communityCount} />
             </div>
           </motion.div>
         )}
