@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/apple-icon.png",
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "README Garden – AI GitHub README Generator",
     description: "Turn a public GitHub repository into polished, personality-driven README documentation with AI.",
@@ -48,6 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@heydivyamsharma",
+    creator: "@heydivyamsharma",
     title: "README Garden – AI GitHub README Generator",
     description: "Turn a public GitHub repository into polished, personality-driven README documentation with AI.",
     images: ["/og-image.png"],
