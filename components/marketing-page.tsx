@@ -162,7 +162,7 @@ export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
                   className="px-4 py-2 text-sm bg-purple-900/50 text-purple-200 border-purple-700"
                 >
                   <Users className="w-4 h-4 mr-2" />
-                  {communityCount.toLocaleString()}+ developers
+                  {communityCount.toLocaleString()} developers
                 </Badge>
               </div>
 
