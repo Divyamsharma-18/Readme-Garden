@@ -104,7 +104,7 @@ export default function ProjectStructurePage() {
               <tr><td><code>email-validation.ts</code></td><td>Three-step email validation: trim/lowercase → Zod syntax → disposable domain check with subdomain traversal.</td></tr>
               <tr><td><code>language-context.tsx</code></td><td>React context providing t(key) translation function. Holds full EN + DE string maps. Persists selection in localStorage.</td></tr>
               <tr><td><code>llm.ts</code></td><td>Minimal OpenAI chat completions wrapper. Reads OPENAI_API_KEY from process.env. Throws on missing key.</td></tr>
-              <tr><td><code>supabase.ts</code></td><td>Client-side Supabase client. Falls back to a safe mock (returns null sessions) if env vars are absent.</td></tr>
+              <tr><td><code>supabase.ts</code></td><td>Client-side Supabase client. Falls back to a safe mock (returns null sessions) if env vars are absent or the URL is invalid.</td></tr>
               <tr><td><code>supabase-server.ts</code></td><td>Server-side Supabase client using the service role key. No mock fallback — throws if env vars are missing.</td></tr>
               <tr><td><code>user-table.ts</code></td><td>Exports USER_TABLE constant (defaults to "users") and documents the expected schema as a comment.</td></tr>
               <tr><td><code>utils.ts</code></td><td>Exports cn() — the standard Tailwind class merger from clsx + tailwind-merge.</td></tr>

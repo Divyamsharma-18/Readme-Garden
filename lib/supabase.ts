@@ -24,33 +24,28 @@ function createMockSupabase(): any {
   }
 }
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
 
-// Create real client if env vars exist, otherwise fall back to a safe mock.
-// This prevents crashes in preview when env vars are not configured.
+function isValidSupabaseUrl(url: string | undefined): url is string {
+  if (!url) return false
+
+  try {
+    const parsedUrl = new URL(url)
+    return (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") && Boolean(parsedUrl.hostname)
+  } catch {
+    return false
+  }
+}
+
+const hasValidSupabaseUrl = isValidSupabaseUrl(supabaseUrl)
+
+if (supabaseUrl && !hasValidSupabaseUrl) {
+  console.warn("NEXT_PUBLIC_SUPABASE_URL must be an absolute HTTP(S) URL; using the mock Supabase client.")
+}
+
+// Fall back to a safe mock when the URL or anon key is not configured.
 export const supabase: SupabaseClient | any =
-  supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : createMockSupabase()
-
-// #region agent log
-fetch("http://127.0.0.1:7462/ingest/4ef844b8-558d-459d-a120-26dd1f6b2825", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "X-Debug-Session-Id": "b9e52e",
-  },
-  body: JSON.stringify({
-    sessionId: "b9e52e",
-    runId: "pre-fix",
-    hypothesisId: "H1",
-    location: "lib/supabase.ts:32",
-    message: "supabase client init",
-    data: {
-      hasUrl: !!supabaseUrl,
-      hasAnonKey: !!supabaseAnonKey,
-      isMock: !supabaseUrl || !supabaseAnonKey,
-    },
-    timestamp: Date.now(),
-  }),
-}).catch(() => {})
-// #endregion
+  hasValidSupabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : createMockSupabase()

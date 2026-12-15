@@ -123,8 +123,8 @@ export default function TroubleshootingPage() {
 
         <Issue
           title="App crashes in a preview deployment with Supabase errors"
-          cause="The client-side supabase.ts has a mock fallback for missing env vars, but supabase-server.ts does not."
-          fix="Server-side routes will crash if Supabase env vars are missing. Either add them to the preview environment, or wrap the supabase-server.ts instantiation in a lazy initialization pattern."
+          cause="The client-side supabase.ts falls back to a mock for missing env vars or an invalid URL, but supabase-server.ts does not."
+          fix="Set a valid NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the preview environment, or wrap the supabase-server.ts instantiation in a lazy initialization pattern."
         />
 
         <Issue
