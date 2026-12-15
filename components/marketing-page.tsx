@@ -50,21 +50,17 @@ export default function MarketingPage({ onGetStarted }: MarketingPageProps) {
   const { t } = useLanguage()
 
   useEffect(() => {
-    fetch("/api/stats/readmes", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((stats) => {
-        if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
-      })
-      .catch(() => {})
-
     if (!visitCounted.current) {
       visitCounted.current = true
       fetch("/api/stats/readmes", { method: "POST", cache: "no-store" })
-        .then((response) => (response.ok ? response.json() : null))
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`Counter request failed (${response.status})`)
+          return response.json()
+        })
         .then((stats) => {
           if (typeof stats?.readmesGenerated === "number") setCommunityCount(stats.readmesGenerated)
         })
-        .catch(() => {})
+        .catch((error) => console.error("Could not update the community counter:", error))
     }
 
     // Cycle through vibe examples
