@@ -40,7 +40,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "hero.description": "Turn your GitHub repos from \"meh\" to \"wow\" in 10 seconds. Choose your vibe, let AI do the magic.",
     "hero.badge1": "30-second generation",
     "hero.badge2": "6 unique vibes",
-    "hero.badge3": "1000+ developers",
+    "hero.badge3": "developers",
     "hero.cta": "Grow My README",
     "hero.tagline": "Free forever • No signup required • 5 generations daily",
 
@@ -273,7 +273,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "hero.description": "Verwandle deine GitHub-Repos in 10 Sekunden von \"meh\" zu \"wow\". Wähle deinen Vibe und lass die KI die Magie wirken.",
     "hero.badge1": "30-Sekunden-Generierung",
     "hero.badge2": "6 einzigartige Vibes",
-    "hero.badge3": "1000+ Entwickler",
+    "hero.badge3": "Entwickler",
     "hero.cta": "Meine README vergrößern",
     "hero.tagline": "Kostenlos für immer • Keine Registrierung erforderlich • 5 Generierungen täglich",
 
