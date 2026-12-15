@@ -11,6 +11,7 @@ import { DocsSearch } from "./docs-search"
 import { DocsToC } from "./docs-toc"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import Footer from "@/components/footer"
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -158,25 +159,13 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
             <DocsBreadcrumb />
             {children}
 
-            {/* Footer inside content area */}
-            <footer className="mt-16 pt-8 border-t border-border/60 text-xs text-muted-foreground flex items-center justify-between flex-wrap gap-2">
-              <span>README Garden documentation</span>
-              <Link
-                href="https://github.com/Divyamsharma-18/Readme-Garden"
-                className="hover:text-foreground transition-colors flex items-center gap-1"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github className="h-3.5 w-3.5" />
-                View on GitHub
-              </Link>
-            </footer>
           </main>
 
           {/* ── On this page (desktop xl+) ──────────────────────────────── */}
           <DocsToC />
         </div>
       </div>
+      <Footer />
     </div>
   )
 }
