@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Sparkles, Zap, Code2, Shield, BookOpen, Terminal } from "lucide-react"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Introduction",
-}
+export const metadata: Metadata = pageMetadata("Introduction", "Discover README Garden, an AI GitHub README generator. Explore its features, generation workflow, and guides for creating better project documentation.", "/docs")
 
 const quickLinks = [
   {

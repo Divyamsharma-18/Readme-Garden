@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Configuration" }
+export const metadata: Metadata = pageMetadata("Configuration", "Configure README Garden environment variables for Supabase authentication, OpenAI generation, and PayPal payments.", "/docs/configuration")
 
 function EnvVar({
   name,

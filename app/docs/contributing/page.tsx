@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Contributing" }
+export const metadata: Metadata = pageMetadata("Contributing", "Learn how to report issues, suggest features, and contribute code to the README Garden project.", "/docs/contributing")
 
 export default function ContributingPage() {
   return (

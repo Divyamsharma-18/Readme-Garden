@@ -7,22 +7,33 @@ import { Toaster } from "@/components/ui/toaster"
 import { LanguageProvider } from "@/lib/language-context"
 
 import { Analytics } from "@vercel/analytics/next";
+import SiteStructuredData from "@/components/site-structured-data"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "README Garden - Grow Beautiful READMEs with AI",
+  metadataBase: new URL("https://readmegarden.vercel.app"),
+  title: {
+    default: "README Garden – AI GitHub README Generator",
+    template: "%s | README Garden",
+  },
   description:
-    "Create stunning GitHub README files with AI-powered generation. Choose your vibe and let our garden grow the perfect documentation for your projects.",
-  keywords: "README, GitHub, AI, documentation, generator, markdown",
+    "Generate polished GitHub README files with AI. Turn any public repository into clear, personality-driven Markdown documentation in seconds.",
+  applicationName: "README Garden",
+  keywords: ["GitHub README generator", "AI README generator", "README.md", "GitHub documentation", "Markdown generator"],
+  category: "Developer tools",
+  creator: "README Garden",
+  publisher: "README Garden",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: {
     icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
-  generator: 'Divyam Sharma',
   openGraph: {
-    title: "README Garden - Grow Beautiful READMEs with AI",
-    description: "Create stunning GitHub README files with AI-powered generation. Choose your vibe and let our garden grow the perfect documentation for your projects.",
-    url: "https://readme-garden.vercel.app",
+    title: "README Garden – AI GitHub README Generator",
+    description: "Turn a public GitHub repository into polished, personality-driven README documentation with AI.",
+    url: "https://readmegarden.vercel.app/",
     siteName: "README Garden",
     images: [
       {
@@ -37,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "README Garden - Grow Beautiful READMEs with AI",
-    description: "Create stunning GitHub README files with AI-powered generation. Choose your vibe and let our garden grow the perfect documentation for your projects.",
+    title: "README Garden – AI GitHub README Generator",
+    description: "Turn a public GitHub repository into polished, personality-driven README documentation with AI.",
     images: ["/og-image.png"],
   },
 }
@@ -53,6 +64,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={false}>
           <LanguageProvider>
+            <SiteStructuredData />
             {children}
             <Toaster />
           </LanguageProvider>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Authentication" }
+export const metadata: Metadata = pageMetadata("Authentication", "Learn how README Garden email one-time-password sign-in works and how Supabase sessions are handled.", "/docs/authentication")
 
 export default function AuthenticationPage() {
   return (

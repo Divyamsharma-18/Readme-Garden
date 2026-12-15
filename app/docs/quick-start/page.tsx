@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Quick Start" }
+export const metadata: Metadata = pageMetadata("Quick Start", "Follow this quick start guide to generate your first AI README from a public GitHub repository in under a minute.", "/docs/quick-start")
 
 export default function QuickStartPage() {
   return (

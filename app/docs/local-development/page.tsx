@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Local Development" }
+export const metadata: Metadata = pageMetadata("Local Development", "Set up README Garden locally, configure its services, and run the Next.js development server.", "/docs/local-development")
 
 export default function LocalDevelopmentPage() {
   return (

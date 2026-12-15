@@ -18,9 +18,9 @@ export default function HomePage() {
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [userData, setUserData] = useState<{ username: string; email: string } | null>(null)
-  const [mounted, setMounted] = useState(false)
   const [showIntroAnimation, setShowIntroAnimation] = useState(true)
-  const [showMarketing, setShowMarketing] = useState(false)
+  // Render the landing page in the initial HTML so search crawlers can read it.
+  const [showMarketing, setShowMarketing] = useState(true)
   const [unauthDailyUsageCount, setUnauthDailyUsageCount] = useState(0)
   const [dailyUsageCount, setDailyUsageCount] = useState(0)
   const router = useRouter()
@@ -29,7 +29,6 @@ export default function HomePage() {
   const { t } = useLanguage()
 
   useEffect(() => {
-    setMounted(true)
     const today = new Date().toDateString()
 
     // Check Supabase session
@@ -165,10 +164,6 @@ export default function HomePage() {
 
   const handleGetStarted = () => {
     router.push("/generate")
-  }
-
-  if (!mounted) {
-    return null
   }
 
   const remainingUses = getRemainingUses()

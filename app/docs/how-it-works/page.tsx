@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "How It Works" }
+export const metadata: Metadata = pageMetadata("How It Works", "Learn how README Garden reads GitHub repository data, builds an AI prompt, and generates a tailored Markdown README.", "/docs/how-it-works")
 
 export default function HowItWorksPage() {
   return (

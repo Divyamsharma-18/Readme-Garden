@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "API Reference" }
+export const metadata: Metadata = pageMetadata("API Reference", "Reference README Garden API routes for README generation, rewriting, authentication, usage tracking, and payments.", "/docs/api-reference")
 
 function ApiEndpoint({
   method,

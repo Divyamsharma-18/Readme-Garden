@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { DocsPrevNext } from "@/components/docs/docs-prev-next"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = { title: "Support & Donations" }
+export const metadata: Metadata = pageMetadata("Pro & Payments", "Review README Garden Pro features, subscription duration, and supported PayPal and UPI payment flows.", "/docs/pro-and-payments")
 
 export default function ProAndPaymentsPage() {
   return (
